@@ -2,9 +2,8 @@ package com.habitjournal.habit_journal_api.infraestructure.persistence.jpa.repos
 
 import com.habitjournal.habit_journal_api.domain.Habit;
 import com.habitjournal.habit_journal_api.domain.ports.out.HabitRepositoryPort;
-import com.habitjournal.habit_journal_api.infraestructure.persistence.jpa.HabitMapper;
+import com.habitjournal.habit_journal_api.infraestructure.persistence.jpa.HabitJpaMapper;
 import com.habitjournal.habit_journal_api.infraestructure.persistence.jpa.entity.HabitEntity;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -15,7 +14,7 @@ import java.util.Optional;
 public class HabitJpaAdapter implements HabitRepositoryPort {
 
     private final HabitJpaRepository habitJpaRepository;
-    private final HabitMapper habitMapper;
+    private final HabitJpaMapper habitMapper;
 
     @Override
     public Habit save(Habit habit) {
